@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azowix AI Logo Generator - Demo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; 
+            max-width: 800px; 
+            margin: 50px auto; 
+            text-align: center; 
+            padding: 20px;
+            background: #f9fafb;
+        }
+        h1 { color: #1a1a2e; margin-bottom: 10px; }
+        p { color: #666; margin-bottom: 20px; }
+        .prompts { margin-bottom: 30px; }
+        .prompt-btn { 
+            background: white; 
+            border: 2px solid #e0e0e0; 
+            padding: 12px 20px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            margin: 5px; 
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .prompt-btn:hover { 
+            border-color: #6366f1; 
+            background: #eef2ff; 
+        }
+        #logo { 
+            max-width: 500px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1); 
+            display: none; 
+        }
+        #loading { 
+            display: none; 
+            color: #6366f1; 
+            font-size: 18px; 
+            margin: 30px 0; 
+        }
+        .spinner {
+            border: 3px solid #e0e0e0;
+            border-top: 3px solid #6366f1;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        footer { margin-top: 50px; color: #999; font-size: 14px; }
+        footer a { color: #6366f1; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>🎨 Azowix AI Logo Generator</h1>
+    <p>Click a prompt to generate a logo instantly. Powered by Pollinations.ai</p>
+    
+    <div class="prompts">
+        <button class="prompt-btn" onclick="generate('minimalist tech logo, blue gradient, geometric shape, clean white background, professional, no text, vector style')">💻 Tech Logo</button>
+        <button class="prompt-btn" onclick="generate('luxury real estate logo, golden house silhouette, elegant, dark background, premium, no text')">🏠 Real Estate</button>
+        <button class="prompt-btn" onclick="generate('modern AI startup logo, abstract neural network, purple cyan gradient, minimalist, no text')">🤖 AI Startup</button>
+        <button class="prompt-btn" onclick="generate('restaurant food logo, fork knife icon, warm orange red, rustic modern, no text')">🍽️ Restaurant</button>
+        <button class="prompt-btn" onclick="generate('fitness gym logo, bold geometric, red black, dynamic energy, professional, no text')">💪 Fitness</button>
+    </div>
+    
+    <div id="loading">
+        <div class="spinner"></div>
+        <p>Generating your logo...</p>
+    </div>
+    
+    <img id="logo" src="" alt="Generated logo">
+    
+    <footer>
+        <p>Powered by <a href="https://pollinations.ai" target="_blank">Pollinations.ai</a> | 
+        <a href="https://github.com/azowix/azowix-app" target="_blank">GitHub</a> | 
+        <a href="https://azowix-ai-logo-generator.vercel.app" target="_blank">Full App</a></p>
+    </footer>
+
+    <script>
+        async function generate(prompt) {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('logo').style.display = 'none';
+            
+            const encoded = encodeURIComponent(prompt);
+            const url = `https://image.pollinations.ai/prompt/${encoded}?width=1024&height=1024&nologo=true&enhance=true`;
+            
+            const img = document.getElementById('logo');
+            img.src = url;
+            img.onload = function() {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('logo').style.display = 'block';
+            };
+            img.onerror = function() {
+                document.getElementById('loading').innerHTML = '<p style="color:red;">Failed to generate. Try again.</p>';
+            };
+        }
+    </script>
+</body>
+</html>
